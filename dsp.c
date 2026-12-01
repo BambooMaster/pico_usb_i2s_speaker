@@ -38,59 +38,44 @@
 #define HB_DELAY_NUM(fir_len)         (((fir_len) + 1) / 2)
 #define HB_STATE_LEN(fir_len, in_len) ((HB_DELAY_NUM(fir_len) - 1) + (in_len))
 
-// 44.1kHz Fpass:20kHz Astop:100dB
-#define HB_X8_1ST_FIR_LEN 131
-static const float __not_in_flash("hb_coeffs") hb_x8_1st_coeff[] = {
+// Fpass:0.453fs Astop:100dB
+#define HB_1ST_FIR_LEN 131
+static const float __not_in_flash("hb_coeffs") hb_1st_coeff[] = {
   2.11153318e-05f, -3.59259616e-05f,  6.54839896e-05f, -1.10059111e-04f,  1.74638867e-04f, -2.65238206e-04f,  3.88988730e-04f, -5.54229607e-04f,  7.70599426e-04f, -1.04912203e-03f,
   1.40230009e-03f, -1.84422101e-03f,  2.39068808e-03f, -3.05942240e-03f,  3.87035108e-03f, -4.84601748e-03f,  6.01221082e-03f, -7.39890451e-03f,  9.04165948e-03f, -1.09837862e-02f,
   1.32796197e-02f, -1.59996657e-02f,  1.92387487e-02f, -2.31295663e-02f,  2.78657410e-02f, -3.37436626e-02f,  4.12427866e-02f, -5.11937210e-02f,  6.51704275e-02f, -8.65544596e-02f,
   1.24153200e-01f, -2.10290320e-01f,  6.35978697e-01f
 };
 
-// 44.1kHz Fpass:20kHz Astop:100dB
-#define HB_X8_2ND_FIR_LEN 23
-static const float __not_in_flash("hb_coeffs") hb_x8_2nd_coeff[] = {
+// Fpass:0.453fs Astop:100dB
+#define HB_2ND_FIR_LEN 23
+static const float __not_in_flash("hb_coeffs") hb_2nd_coeff[] = {
   -5.03897781e-04f,  4.11250476e-03f, -1.80854062e-02f,  5.76758278e-02f, -1.60646345e-01f,  6.17445722e-01f
 };
 
-// 44.1kHz Fpass:20kHz Astop:100dB
-#define HB_X8_3RD_FIR_LEN 15
-static const float __not_in_flash("hb_coeffs") hb_x8_3rd_coeff[] = {
+// Fpass:0.453fs Astop:100dB
+#define HB_3RD_FIR_LEN 15
+static const float __not_in_flash("hb_coeffs") hb_3rd_coeff[] = {
   -3.05308615e-03f,  2.67882995e-02f, -1.24565929e-01f,  6.00830415e-01f
 };
 
-// 96kHz Fpass:43.5kHz Astop:100dB
-#define HB_X4_1ST_FIR_LEN 131
-static const float __not_in_flash("hb_coeffs") hb_x4_1st_coeff[] = {
-  1.96687119e-05f, -3.39592525e-05f,  6.23100367e-05f, -1.05287684e-04f,  1.67824982e-04f, -2.55886866e-04f,  3.76573379e-04f, -5.38213046e-04f,  7.50446265e-04f, -1.02432367e-03f,
-  1.37239667e-03f, -1.80882174e-03f,  2.34950574e-03f, -3.01229992e-03f,  3.81727526e-03f, -4.78714063e-03f,  5.94786389e-03f, -7.32959621e-03f,  8.96808853e-03f, -1.09068442e-02f,
-  1.32003614e-02f, -1.59192981e-02f,  1.91585911e-02f, -2.30510313e-02f,  2.77903035e-02f, -3.36727896e-02f,  4.11779195e-02f, -5.11362193e-02f,  6.51215262e-02f, -8.65152404e-02f,
-  1.24124540e-01f, -2.10272857e-01f,  6.35972830e-01f
-};
-
-// 96kHz Fpass:43.5kHz Astop:100dB
-#define HB_X4_2ND_FIR_LEN 23
-static const float __not_in_flash("hb_coeffs") hb_x4_2nd_coeff[] = {
-  -5.02622878e-04f,  4.10592295e-03f, -1.80685431e-02f,  5.76490732e-02f, -1.60619935e-01f,  6.17434528e-01f
-};
-
 // x8 L
-static float __attribute__((aligned(8))) hb_x8_1st_state_l[HB_STATE_LEN(HB_X8_1ST_FIR_LEN, DEQUEUE_LEN_X8)] = {0.0f};
-static float __attribute__((aligned(8))) hb_x8_2nd_state_l[HB_STATE_LEN(HB_X8_2ND_FIR_LEN, DEQUEUE_LEN_X8 * 2)] = {0.0f};
-static float __attribute__((aligned(8))) hb_x8_3rd_state_l[HB_STATE_LEN(HB_X8_3RD_FIR_LEN, DEQUEUE_LEN_X8 * 4)] = {0.0f};
+static float __attribute__((aligned(8))) hb_x8_1st_state_l[HB_STATE_LEN(HB_1ST_FIR_LEN, DEQUEUE_LEN_X8)] = {0.0f};
+static float __attribute__((aligned(8))) hb_x8_2nd_state_l[HB_STATE_LEN(HB_2ND_FIR_LEN, DEQUEUE_LEN_X8 * 2)] = {0.0f};
+static float __attribute__((aligned(8))) hb_x8_3rd_state_l[HB_STATE_LEN(HB_3RD_FIR_LEN, DEQUEUE_LEN_X8 * 4)] = {0.0f};
 
 // x8 R
-static float __attribute__((aligned(8))) hb_x8_1st_state_r[HB_STATE_LEN(HB_X8_1ST_FIR_LEN, DEQUEUE_LEN_X8)] = {0.0f};
-static float __attribute__((aligned(8))) hb_x8_2nd_state_r[HB_STATE_LEN(HB_X8_2ND_FIR_LEN, DEQUEUE_LEN_X8 * 2)] = {0.0f};
-static float __attribute__((aligned(8))) hb_x8_3rd_state_r[HB_STATE_LEN(HB_X8_3RD_FIR_LEN, DEQUEUE_LEN_X8 * 4)] = {0.0f};
+static float __attribute__((aligned(8))) hb_x8_1st_state_r[HB_STATE_LEN(HB_1ST_FIR_LEN, DEQUEUE_LEN_X8)] = {0.0f};
+static float __attribute__((aligned(8))) hb_x8_2nd_state_r[HB_STATE_LEN(HB_2ND_FIR_LEN, DEQUEUE_LEN_X8 * 2)] = {0.0f};
+static float __attribute__((aligned(8))) hb_x8_3rd_state_r[HB_STATE_LEN(HB_3RD_FIR_LEN, DEQUEUE_LEN_X8 * 4)] = {0.0f};
 
 // x4 L
-static float __attribute__((aligned(8))) hb_x4_1st_state_l[HB_STATE_LEN(HB_X4_1ST_FIR_LEN, DEQUEUE_LEN_X4)] = {0.0f};
-static float __attribute__((aligned(8))) hb_x4_2nd_state_l[HB_STATE_LEN(HB_X4_2ND_FIR_LEN, DEQUEUE_LEN_X4 * 2)] = {0.0f};
+static float __attribute__((aligned(8))) hb_x4_1st_state_l[HB_STATE_LEN(HB_1ST_FIR_LEN, DEQUEUE_LEN_X4)] = {0.0f};
+static float __attribute__((aligned(8))) hb_x4_2nd_state_l[HB_STATE_LEN(HB_2ND_FIR_LEN, DEQUEUE_LEN_X4 * 2)] = {0.0f};
 
 // x4 R
-static float __attribute__((aligned(8))) hb_x4_1st_state_r[HB_STATE_LEN(HB_X4_1ST_FIR_LEN, DEQUEUE_LEN_X4)] = {0.0f};
-static float __attribute__((aligned(8))) hb_x4_2nd_state_r[HB_STATE_LEN(HB_X4_2ND_FIR_LEN, DEQUEUE_LEN_X4 * 2)] = {0.0f};
+static float __attribute__((aligned(8))) hb_x4_1st_state_r[HB_STATE_LEN(HB_1ST_FIR_LEN, DEQUEUE_LEN_X4)] = {0.0f};
+static float __attribute__((aligned(8))) hb_x4_2nd_state_r[HB_STATE_LEN(HB_2ND_FIR_LEN, DEQUEUE_LEN_X4 * 2)] = {0.0f};
 
 // 演算用
 static float hb_temp_a_l[HB_DEQUEUE_MAX_LEN * 8];
@@ -203,9 +188,9 @@ static void __attribute__((noinline)) __not_in_flash_func(hb_interp2x_f32_x8_1st
   float * restrict out_l,
   float * restrict out_r
 ){
-  hb_interp2x_f32(hb_x8_1st_state_l, hb_x8_1st_coeff, HB_X8_1ST_FIR_LEN,
+  hb_interp2x_f32(hb_x8_1st_state_l, hb_1st_coeff, HB_1ST_FIR_LEN,
     in_l, out_l, DEQUEUE_LEN_X8);
-  hb_interp2x_f32(hb_x8_1st_state_r, hb_x8_1st_coeff, HB_X8_1ST_FIR_LEN,
+  hb_interp2x_f32(hb_x8_1st_state_r, hb_1st_coeff, HB_1ST_FIR_LEN,
     in_r, out_r, DEQUEUE_LEN_X8);
 }
 
@@ -216,9 +201,9 @@ static void __attribute__((noinline)) __not_in_flash_func(hb_interp2x_f32_x8_2nd
   float * restrict out_l,
   float * restrict out_r
 ){
-  hb_interp2x_f32(hb_x8_2nd_state_l, hb_x8_2nd_coeff, HB_X8_2ND_FIR_LEN,
+  hb_interp2x_f32(hb_x8_2nd_state_l, hb_2nd_coeff, HB_2ND_FIR_LEN,
     in_l, out_l, DEQUEUE_LEN_X8 * 2);
-  hb_interp2x_f32(hb_x8_2nd_state_r, hb_x8_2nd_coeff, HB_X8_2ND_FIR_LEN,
+  hb_interp2x_f32(hb_x8_2nd_state_r, hb_2nd_coeff, HB_2ND_FIR_LEN,
     in_r, out_r, DEQUEUE_LEN_X8 * 2);
 }
 
@@ -229,9 +214,9 @@ static void __attribute__((noinline)) __not_in_flash_func(hb_interp2x_f32_x8_3rd
   float * restrict out_l,
   float * restrict out_r
 ){
-  hb_interp2x_f32(hb_x8_3rd_state_l, hb_x8_3rd_coeff, HB_X8_3RD_FIR_LEN,
+  hb_interp2x_f32(hb_x8_3rd_state_l, hb_3rd_coeff, HB_3RD_FIR_LEN,
     in_l, out_l, DEQUEUE_LEN_X8 * 4);
-  hb_interp2x_f32(hb_x8_3rd_state_r, hb_x8_3rd_coeff, HB_X8_3RD_FIR_LEN,
+  hb_interp2x_f32(hb_x8_3rd_state_r, hb_3rd_coeff, HB_3RD_FIR_LEN,
     in_r, out_r, DEQUEUE_LEN_X8 * 4);
 }
 
@@ -242,9 +227,9 @@ static void __attribute__((noinline)) __not_in_flash_func(hb_interp2x_f32_x4_1st
   float * restrict out_l,
   float * restrict out_r
 ){
-  hb_interp2x_f32(hb_x4_1st_state_l, hb_x4_1st_coeff, HB_X4_1ST_FIR_LEN,
+  hb_interp2x_f32(hb_x4_1st_state_l, hb_1st_coeff, HB_1ST_FIR_LEN,
     in_l, out_l, DEQUEUE_LEN_X4);
-  hb_interp2x_f32(hb_x4_1st_state_r, hb_x4_1st_coeff, HB_X4_1ST_FIR_LEN,
+  hb_interp2x_f32(hb_x4_1st_state_r, hb_1st_coeff, HB_1ST_FIR_LEN,
     in_r, out_r, DEQUEUE_LEN_X4);
 }
 
@@ -255,9 +240,9 @@ static void __attribute__((noinline)) __not_in_flash_func(hb_interp2x_f32_x4_2nd
   float * restrict out_l,
   float * restrict out_r
 ){
-  hb_interp2x_f32(hb_x4_2nd_state_l, hb_x4_2nd_coeff, HB_X4_2ND_FIR_LEN,
+  hb_interp2x_f32(hb_x4_2nd_state_l, hb_2nd_coeff, HB_2ND_FIR_LEN,
     in_l, out_l, DEQUEUE_LEN_X4 * 2);
-  hb_interp2x_f32(hb_x4_2nd_state_r, hb_x4_2nd_coeff, HB_X4_2ND_FIR_LEN,
+  hb_interp2x_f32(hb_x4_2nd_state_r, hb_2nd_coeff, HB_2ND_FIR_LEN,
     in_r, out_r, DEQUEUE_LEN_X4 * 2);
 }
 

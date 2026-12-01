@@ -592,20 +592,24 @@ void tud_audio_feedback_interval_isr(uint8_t func_id, uint32_t frame_number, uin
 
   int length =  i2s_get_queue_length();
   int trget_level = current_sample_rate * 3 / 2000;
-  uint feedback = (uint32_t)(((uint64_t)current_sample_rate << 16u) / 1000u);
+  uint32_t feedback = (uint32_t)(((uint64_t)current_sample_rate << 16u) / 1000u);
 
   // printf("%3d\n", length);
 
   // フィードバックの最大値、最小値
-  uint feedback_max = (current_sample_rate / 1000 + 1) << 16;
-  uint feedback_min = ((current_sample_rate - 1) / 1000) << 16;
+  uint32_t feedback_max = feedback + (feedback >> 8);
+  uint32_t feedback_min = feedback - (feedback >> 8);
 
   // フィードバック値計算
+  uint32_t delta;
+  uint32_t delta_max = feedback_max - feedback;
   if (trget_level > length){
-    feedback = feedback + (uint32_t)((uint64_t)(trget_level - length) * (feedback_max - feedback) / trget_level);
+    delta = (uint32_t)((uint64_t)(trget_level - length) * delta_max / trget_level);
+    feedback += delta;
   }
   else{
-    feedback = feedback - (uint32_t)((uint64_t)(length - trget_level) * (feedback - feedback_min) / trget_level);
+    delta = (uint32_t)((uint64_t)(length - trget_level) * delta_max / trget_level);
+    feedback -= delta;
   }
 
   // フィードバック値を規定の値に収める

@@ -34,7 +34,7 @@ git switch main
 git submodule update --init
 ```
 を実行した後、vscodeの拡張機能(Raspberry Pi Pico)でインポートし、ビルドしてください。  
-interpolation機能を使用する場合は、`git switch main`を`git switch interpolation`に変更してください。
+interpolation機能を使用する場合は、`git switch main`を`git switch interpolation-fir`に変更してください。
 
 
 ### vscodeの拡張機能を使わない場合
@@ -46,7 +46,7 @@ git submodule update --init
 mkdir build && cd build
 cmake .. && make -j4
 ```
-interpolation機能を使用する場合は、`git switch main`を`git switch interpolation`または`git switch interpolation-lite`に変更してください。
+interpolation機能を使用する場合は、`git switch main`を`git switch interpolation-fir`に変更してください。
 
 ## 動作確認環境
 - Windows11
